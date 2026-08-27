@@ -34,6 +34,9 @@
           nonce="{{ JS_NONCE }}">
 
 
+    {# Shared font declarations, inlined so font files are discovered from the document itself. #}
+    <style nonce="{{ JS_NONCE }}">{{ inlineCss('v1/css/gf-source.css') }}</style>
+
     {# the theme #}
     <link href="v1/lib/adminlte/css/AdminLTE.min.css?v={{ FF_BUILD_TIME }}" rel="stylesheet" type="text/css"
           nonce="{{ JS_NONCE }}">

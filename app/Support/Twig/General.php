@@ -69,6 +69,7 @@ class General extends AbstractExtension
             $this->carbonize(),
             $this->fireflyIIIConfig(),
             $this->bccomp(),
+            $this->inlineCss(),
         ];
     }
 
@@ -204,6 +205,43 @@ class General extends AbstractExtension
     protected function carbonize(): TwigFunction
     {
         return new TwigFunction('carbonize', static fn (string $date): Carbon => new Carbon($date, config('app.timezone')));
+    }
+
+    /**
+     * Inline a small public stylesheet into the document, rewriting relative
+     * url() references so they keep resolving against the base href.
+     */
+    protected function inlineCss(): TwigFunction
+    {
+        return new TwigFunction('inlineCss', static function (string $path): string {
+            $file = public_path($path);
+            if (!is_file($file)) {
+                return '';
+            }
+            $css = (string) file_get_contents($file);
+            $dir = str_replace('\\', '/', dirname($path));
+
+            return (string) preg_replace_callback(
+                '/url\\((["\']?)(?!(?:[a-z][a-z0-9+.-]*:|\\/|#))([^"\')]+)\\1\\)/i',
+                static function (array $matches) use ($dir): string {
+                    $segments = explode('/', $dir);
+                    foreach (explode('/', $matches[2]) as $segment) {
+                        if ('..' === $segment) {
+                            array_pop($segments);
+
+                            continue;
+                        }
+                        if ('.' === $segment) {
+                            continue;
+                        }
+                        $segments[] = $segment;
+                    }
+
+                    return sprintf("url('%s')", implode('/', $segments));
+                },
+                $css
+            );
+        }, ['is_safe' => ['html']]);
     }
 
     /**
