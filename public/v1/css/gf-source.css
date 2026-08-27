@@ -26,6 +26,7 @@
 /* source-sans-pro-300 - cyrillic-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 300;
     src: local('Source Sans Pro Light'), local('SourceSansPro-Light'),
@@ -36,6 +37,7 @@
 /* source-sans-pro-300 - cyrillic */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 300;
     src: local('Source Sans Pro Light'), local('SourceSansPro-Light'),
@@ -46,6 +48,7 @@
 /* source-sans-pro-300 - greek-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 300;
     src: local('Source Sans Pro Light'), local('SourceSansPro-Light'),
@@ -56,6 +59,7 @@
 /* source-sans-pro-300 - greek */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 300;
     src: local('Source Sans Pro Light'), local('SourceSansPro-Light'),
@@ -66,6 +70,7 @@
 /* source-sans-pro-300 - vietnamese */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 300;
     src: local('Source Sans Pro Light'), local('SourceSansPro-Light'),
@@ -76,6 +81,7 @@
 /* source-sans-pro-300 - latin-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 300;
     src: local('Source Sans Pro Light'), local('SourceSansPro-Light'),
@@ -86,6 +92,7 @@
 /* source-sans-pro-300 - latin */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 300;
     src: local('Source Sans Pro Light'), local('SourceSansPro-Light'),
@@ -96,6 +103,7 @@
 /* source-sans-pro-600 - cyrillic-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold'), local('SourceSansPro-SemiBold'),
@@ -106,6 +114,7 @@
 /* source-sans-pro-600 - cyrillic */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold'), local('SourceSansPro-SemiBold'),
@@ -116,6 +125,7 @@
 /* source-sans-pro-600 - greek-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold'), local('SourceSansPro-SemiBold'),
@@ -126,6 +136,7 @@
 /* source-sans-pro-600 - greek */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold'), local('SourceSansPro-SemiBold'),
@@ -136,6 +147,7 @@
 /* source-sans-pro-600 - vietnamese */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold'), local('SourceSansPro-SemiBold'),
@@ -146,6 +158,7 @@
 /* source-sans-pro-600 - latin-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold'), local('SourceSansPro-SemiBold'),
@@ -156,6 +169,7 @@
 /* source-sans-pro-600 - latin */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold'), local('SourceSansPro-SemiBold'),
@@ -166,6 +180,7 @@
 /* source-sans-pro-regular - cyrillic-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 400;
     src: local('Source Sans Pro Regular'), local('SourceSansPro-Regular'),
@@ -176,6 +191,7 @@
 /* source-sans-pro-regular - cyrillic */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 400;
     src: local('Source Sans Pro Regular'), local('SourceSansPro-Regular'),
@@ -186,6 +202,7 @@
 /* source-sans-pro-regular - greek-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 400;
     src: local('Source Sans Pro Regular'), local('SourceSansPro-Regular'),
@@ -196,6 +213,7 @@
 /* source-sans-pro-regular - greek */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 400;
     src: local('Source Sans Pro Regular'), local('SourceSansPro-Regular'),
@@ -206,6 +224,7 @@
 /* source-sans-pro-regular - vietnamese */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 400;
     src: local('Source Sans Pro Regular'), local('SourceSansPro-Regular'),
@@ -216,6 +235,7 @@
 /* source-sans-pro-regular - latin-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 400;
     src: local('Source Sans Pro Regular'), local('SourceSansPro-Regular'),
@@ -226,6 +246,7 @@
 /* source-sans-pro-regular - latin */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 400;
     src: local('Source Sans Pro Regular'), local('SourceSansPro-Regular'),
@@ -236,6 +257,7 @@
 /* source-sans-pro-italic - cyrillic-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 400;
     src: local('Source Sans Pro Italic'), local('SourceSansPro-Italic'),
@@ -246,6 +268,7 @@
 /* source-sans-pro-italic - cyrillic */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 400;
     src: local('Source Sans Pro Italic'), local('SourceSansPro-Italic'),
@@ -256,6 +279,7 @@
 /* source-sans-pro-italic - greek-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 400;
     src: local('Source Sans Pro Italic'), local('SourceSansPro-Italic'),
@@ -266,6 +290,7 @@
 /* source-sans-pro-italic - greek */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 400;
     src: local('Source Sans Pro Italic'), local('SourceSansPro-Italic'),
@@ -276,6 +301,7 @@
 /* source-sans-pro-italic - vietnamese */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 400;
     src: local('Source Sans Pro Italic'), local('SourceSansPro-Italic'),
@@ -286,6 +312,7 @@
 /* source-sans-pro-italic - latin-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 400;
     src: local('Source Sans Pro Italic'), local('SourceSansPro-Italic'),
@@ -296,6 +323,7 @@
 /* source-sans-pro-italic - latin */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 400;
     src: local('Source Sans Pro Italic'), local('SourceSansPro-Italic'),
@@ -306,6 +334,7 @@
 /* source-sans-pro-600italic - cyrillic-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold Italic'), local('SourceSansPro-SemiBoldItalic'),
@@ -316,6 +345,7 @@
 /* source-sans-pro-600italic - cyrillic */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold Italic'), local('SourceSansPro-SemiBoldItalic'),
@@ -326,6 +356,7 @@
 /* source-sans-pro-600italic - greek-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold Italic'), local('SourceSansPro-SemiBoldItalic'),
@@ -336,6 +367,7 @@
 /* source-sans-pro-600italic - greek */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold Italic'), local('SourceSansPro-SemiBoldItalic'),
@@ -346,6 +378,7 @@
 /* source-sans-pro-600italic - vietnamese */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold Italic'), local('SourceSansPro-SemiBoldItalic'),
@@ -356,6 +389,7 @@
 /* source-sans-pro-600italic - latin-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold Italic'), local('SourceSansPro-SemiBoldItalic'),
@@ -366,6 +400,7 @@
 /* source-sans-pro-600italic - latin */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: italic;
     font-weight: 600;
     src: local('Source Sans Pro SemiBold Italic'), local('SourceSansPro-SemiBoldItalic'),
@@ -376,6 +411,7 @@
 /* source-sans-pro-700 - cyrillic-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 700;
     src: local('Source Sans Pro Bold'), local('SourceSansPro-Bold'),
@@ -386,6 +422,7 @@
 /* source-sans-pro-700 - cyrillic */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 700;
     src: local('Source Sans Pro Bold'), local('SourceSansPro-Bold'),
@@ -396,6 +433,7 @@
 /* source-sans-pro-700 - greek-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 700;
     src: local('Source Sans Pro Bold'), local('SourceSansPro-Bold'),
@@ -406,6 +444,7 @@
 /* source-sans-pro-700 - greek */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 700;
     src: local('Source Sans Pro Bold'), local('SourceSansPro-Bold'),
@@ -416,6 +455,7 @@
 /* source-sans-pro-700 - vietnamese */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 700;
     src: local('Source Sans Pro Bold'), local('SourceSansPro-Bold'),
@@ -426,6 +466,7 @@
 /* source-sans-pro-700 - latin-ext */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 700;
     src: local('Source Sans Pro Bold'), local('SourceSansPro-Bold'),
@@ -436,6 +477,7 @@
 /* source-sans-pro-700 - latin */
 @font-face {
     font-family: 'Source Sans Pro';
+    font-display: swap;
     font-style: normal;
     font-weight: 700;
     src: local('Source Sans Pro Bold'), local('SourceSansPro-Bold'),

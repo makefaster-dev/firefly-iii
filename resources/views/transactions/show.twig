@@ -560,8 +560,10 @@
         var cloneAndEditUrl = '{{ route('transactions.clone') }}?redirect=edit';
 
 
-        $('.switch-link').on('click', switchLink);
-        $('.reconcile-button').on('click', unreconcile);
+        document.addEventListener('DOMContentLoaded', function () {
+            $('.switch-link').on('click', switchLink);
+            $('.reconcile-button').on('click', unreconcile);
+        });
         var switchLinkUrl = '{{ route('transactions.link.switch') }}';
 
         function unreconcile(e) {
@@ -596,8 +598,8 @@
         }
     </script>
     <script type="text/javascript" src="v1/js/lib/typeahead/typeahead.bundle.min.js?v={{ FF_BUILD_TIME }}"
-            nonce="{{ JS_NONCE }}"></script>
+            nonce="{{ JS_NONCE }}" defer></script>
     <script type="text/javascript" src="v1/js/ff/transactions/show.js?v={{ FF_BUILD_TIME }}"
-            nonce="{{ JS_NONCE }}"></script>
+            nonce="{{ JS_NONCE }}" defer></script>
 {% endblock %}
 
