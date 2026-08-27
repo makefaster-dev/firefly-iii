@@ -241,10 +241,10 @@
 <script src="v1/js/lib/moment/{{ language|replace({'-':'_'}) }}.js?v={{ FF_BUILD_TIME }}" type="text/javascript"
         nonce="{{ JS_NONCE }}"></script>
 
-{# All kinds of variables. #}
-<script
-    src="{{ route('javascript.variables') }}?ext=.js&amp;v={{ FF_VERSION }}{% if account %}&amp;account={{ account.id }}{% endif %}"
-    type="text/javascript" nonce="{{ JS_NONCE }}"></script>
+{# All kinds of variables, rendered inline so they do not cost a separate blocking request. #}
+<script type="text/javascript" nonce="{{ JS_NONCE }}">
+    {% include 'javascript.variables' with jsVariables(account|default(null)) %}
+</script>
 
 {# Base script: jquery and bootstrap #}
 <script src="v1/js/app.js?v={{ FF_BUILD_TIME }}" type="text/javascript" nonce="{{ JS_NONCE }}"></script>

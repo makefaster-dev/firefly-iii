@@ -30,6 +30,7 @@ use FireflyIII\Repositories\User\UserRepositoryInterface;
 use FireflyIII\Support\Facades\Amount;
 use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\Facades\Steam;
+use FireflyIII\Support\JavascriptVariables;
 use FireflyIII\Support\Search\OperatorQuerySearch;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -70,6 +71,7 @@ class General extends AbstractExtension
             $this->fireflyIIIConfig(),
             $this->bccomp(),
             $this->inlineCss(),
+            $this->jsVariables(),
         ];
     }
 
@@ -205,6 +207,15 @@ class General extends AbstractExtension
     protected function carbonize(): TwigFunction
     {
         return new TwigFunction('carbonize', static fn (string $date): Carbon => new Carbon($date, config('app.timezone')));
+    }
+
+    /**
+     * The shared page variables the frontend scripts need, so the layout can
+     * render them inline instead of fetching a separate blocking script.
+     */
+    protected function jsVariables(): TwigFunction
+    {
+        return new TwigFunction('jsVariables', static fn (?Account $account = null): array => app(JavascriptVariables::class)->generate($account));
     }
 
     /**
