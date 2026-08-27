@@ -30,6 +30,7 @@ use FireflyIII\Repositories\User\UserRepositoryInterface;
 use FireflyIII\Support\Facades\Amount;
 use FireflyIII\Support\Facades\AppConfiguration;
 use FireflyIII\Support\Facades\Steam;
+use FireflyIII\Support\JavascriptVariables;
 use FireflyIII\Support\Search\OperatorQuerySearch;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
@@ -69,6 +70,8 @@ class General extends AbstractExtension
             $this->carbonize(),
             $this->fireflyIIIConfig(),
             $this->bccomp(),
+            $this->inlineCss(),
+            $this->jsVariables(),
         ];
     }
 
@@ -204,6 +207,52 @@ class General extends AbstractExtension
     protected function carbonize(): TwigFunction
     {
         return new TwigFunction('carbonize', static fn (string $date): Carbon => new Carbon($date, config('app.timezone')));
+    }
+
+    /**
+     * The shared page variables the frontend scripts need, so the layout can
+     * render them inline instead of fetching a separate blocking script.
+     */
+    protected function jsVariables(): TwigFunction
+    {
+        return new TwigFunction('jsVariables', static fn (?Account $account = null): array => app(JavascriptVariables::class)->generate($account));
+    }
+
+    /**
+     * Inline a small public stylesheet into the document, rewriting relative
+     * url() references so they keep resolving against the base href.
+     */
+    protected function inlineCss(): TwigFunction
+    {
+        return new TwigFunction('inlineCss', static function (string $path): string {
+            $file = public_path($path);
+            if (!is_file($file)) {
+                return '';
+            }
+            $css = (string) file_get_contents($file);
+            $dir = str_replace('\\', '/', dirname($path));
+
+            return (string) preg_replace_callback(
+                '/url\\((["\']?)(?!(?:[a-z][a-z0-9+.-]*:|\\/|#))([^"\')]+)\\1\\)/i',
+                static function (array $matches) use ($dir): string {
+                    $segments = explode('/', $dir);
+                    foreach (explode('/', $matches[2]) as $segment) {
+                        if ('..' === $segment) {
+                            array_pop($segments);
+
+                            continue;
+                        }
+                        if ('.' === $segment) {
+                            continue;
+                        }
+                        $segments[] = $segment;
+                    }
+
+                    return sprintf("url('%s')", implode('/', $segments));
+                },
+                $css
+            );
+        }, ['is_safe' => ['html']]);
     }
 
     /**

@@ -72,10 +72,19 @@ $(function () {
     // when you click on a currency, this happens:
     $('.currency-option').on('click', currencySelect);
 
+    // the ranges arrive as plain date strings so the page variables can be
+    // parsed before the date library has loaded; convert them here.
+    var momentRanges = {};
+    for (var rangeTitle in dateRangeConfig.ranges) {
+        if (dateRangeConfig.ranges.hasOwnProperty(rangeTitle)) {
+            momentRanges[rangeTitle] = [moment(dateRangeConfig.ranges[rangeTitle][0]), moment(dateRangeConfig.ranges[rangeTitle][1])];
+        }
+    }
+
     // build the data range:
     $('#daterange').text(dateRangeMeta.title).daterangepicker(
         {
-            ranges: dateRangeConfig.ranges,
+            ranges: momentRanges,
             opens: 'left',
             locale: {
                 applyLabel: dateRangeMeta.labels.apply,
@@ -89,8 +98,8 @@ $(function () {
                 firstDay: moment.localeData()._week.dow
             },
             format: 'YYYY-MM-DD',
-            startDate: dateRangeConfig.startDate,
-            endDate: dateRangeConfig.endDate
+            startDate: moment(dateRangeConfig.startDate),
+            endDate: moment(dateRangeConfig.endDate)
         },
         function (start, end, label) {
 

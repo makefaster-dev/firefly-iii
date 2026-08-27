@@ -30,10 +30,8 @@ use FireflyIII\Models\Account;
 use FireflyIII\Models\TransactionCurrency;
 use FireflyIII\Repositories\Account\AccountRepositoryInterface;
 use FireflyIII\Repositories\Currency\CurrencyRepositoryInterface;
-use FireflyIII\Support\Facades\Amount;
-use FireflyIII\Support\Facades\Preferences;
-use FireflyIII\Support\Facades\Steam;
 use FireflyIII\Support\Http\Controllers\GetConfigurationData;
+use FireflyIII\Support\JavascriptVariables;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Psr\Container\ContainerExceptionInterface;
@@ -100,29 +98,8 @@ final class JavascriptController extends Controller
      */
     public function variables(Request $request, AccountRepositoryInterface $repository): Response
     {
-        $account                   = $repository->find((int) $request->get('account'));
-        $currency                  = $this->primaryCurrency;
-        if ($account instanceof Account) {
-            $currency = $repository->getAccountCurrency($account) ?? $this->primaryCurrency;
-        }
-        $locale                    = Steam::getLocale();
-        $accounting                = Amount::getJsConfig();
-        $accounting['frac_digits'] = $currency->decimal_places;
-        $pref                      = Preferences::get('language', config('firefly.default_language', 'en_US'));
-        $lang                      = $pref->data;
-        $dateRange                 = $this->getDateRangeConfig();
-        $uid                       = substr(hash('sha256', sprintf('%s-%s-%s', (string) config('app.key'), auth()->user()->id, auth()->user()->email)), 0, 12);
-        $data                      = [
-            'currencyCode'         => $currency->code,
-            'currencySymbol'       => $currency->symbol,
-            'accountingLocaleInfo' => $accounting,
-            'anonymous'            => var_export(Steam::anonymous(), return: true),
-            'language'             => $lang,
-            'dateRangeTitle'       => $dateRange['title'],
-            'locale'               => $locale,
-            'dateRangeConfig'      => $dateRange['configuration'],
-            'uid'                  => $uid,
-        ];
+        $account = $repository->find((int) $request->get('account'));
+        $data    = app(JavascriptVariables::class)->generate($account);
         $request->session()->keep(['two-factor-secret']);
 
         return response()->view('javascript.variables', $data)->header('Content-Type', 'text/javascript');

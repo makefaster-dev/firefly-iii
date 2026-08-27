@@ -73,5 +73,5 @@
     <script nonce="{{ JS_NONCE }}">
         var confirmText = '{{ 'are_you_sure'|_|escape('js') }}';
     </script>
-    <script src="v1/js/ff/tags/index.js?v={{ FF_BUILD_TIME }}" nonce="{{ JS_NONCE }}"></script>
+    <script src="v1/js/ff/tags/index.js?v={{ FF_BUILD_TIME }}" nonce="{{ JS_NONCE }}" defer></script>
 {% endblock %}
